@@ -4,7 +4,7 @@ Analysis code for the AJRCCM manuscript:
 
 > **A Plasma tsRNA Signature Associated with Idiopathic Pulmonary Arterial Hypertension Identified by iARM-seq**
 
-This repository contains the code and reproducible outputs for manuscript panels **FigB, FigC, FigE, FigD, and FigF**. Figure-specific folders are named exactly after the manuscript panels. The repository contains processed count matrices and metadata for the relevant datasets; raw FASTQ files, patient-level clinical data, and large intermediate files are not included.
+This repository contains the code and reproducible outputs for manuscript panels **FigB, FigC, FigE, FigD, FigF, and FigG**. Figure-specific folders are named exactly after the manuscript panels. The repository contains processed count matrices and metadata for the relevant datasets; raw FASTQ files, patient-level clinical data, and large intermediate files are not included.
 
 ## Repository layout
 
@@ -34,6 +34,11 @@ tsRNA_PAH/
 ├── FigF/
 │   ├── make_FigF_ROC_and_boxplots.R
 │   ├── make_FigF_probability_boxplot.R
+│   └── output/
+├── FigG/
+│   ├── README.md
+│   ├── make_FigG_index_severity.py
+│   ├── input/
 │   └── output/
 ├── data/
 │   ├── AAA-tRNA-IPAH/
@@ -177,7 +182,7 @@ No `set.seed()`, `createDataPartition()` or 70/30 resampling is used.
 
 ## Software requirements
 
-The analysis was run with R >= 4.1. Required R packages are listed in `requirements.txt`:
+The analysis was run with R >= 4.1. Required R packages are listed in `requirements.txt`; Python packages for FigG are listed in `requirements-python.txt`:
 
 ```text
 DESeq2, ggplot2, ggrepel, pheatmap, plotly, htmlwidgets,
@@ -185,11 +190,33 @@ pROC, ggpubr, RColorBrewer, ggbeeswarm, patchwork,
 readxl, R.utils, dplyr, stringr, igraph, randomForest
 ```
 
+### FigG — Cardiac output and cardiac index scatterplots
+
+`FigG/make_FigG_index_severity.py` calculates the tsRNA index directly from the IPAH expression matrix and plots the two panels added to FigG in Final.v3.tif.
+
+Output:
+
+```text
+FigG/output/FigG_B_cardiac_output.pdf
+FigG/output/FigG_B_cardiac_output.png
+FigG/output/FigG_C_cardiac_index.pdf
+FigG/output/FigG_C_cardiac_index.png
+FigG/output/FigG_combined.pdf
+FigG/output/FigG_combined.png
+```
+
+Run:
+
+```bash
+cd tsRNA_PAH/FigG
+python make_FigG_index_severity.py
+```
+
 ## Data availability
 
 - Processed count matrices and sample metadata required for the code are included in `data/` for the relevant datasets.
 - Raw sequencing reads are not stored in this repository; they should be deposited in the appropriate sequencing archive and cited by accession in the manuscript.
-- Patient-level clinical data are not included in this repository and should be requested through the controlled-access procedure described in the manuscript.
+- Detailed patient-level clinical data are not included in this repository and should be requested through the controlled-access procedure described in the manuscript. FigG includes only the minimal sample-level cardiac output and cardiac index values needed to reproduce the two panels.
 
 ## Notes
 

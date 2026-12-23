@@ -14,3 +14,4 @@ export AATRNA_PROJECT_ROOT="${AATRNA_PROJECT_ROOT:-$ROOT/data}"
 
 (cd "$ROOT/FigF" && Rscript make_FigF_ROC_and_boxplots.R)
 (cd "$ROOT/FigF" && Rscript make_FigF_probability_boxplot.R)
+(cd "$ROOT/FigG" && python make_FigG_index_severity.py)
