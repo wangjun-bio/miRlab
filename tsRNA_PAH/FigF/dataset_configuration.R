@@ -66,7 +66,7 @@ datasets <- list(
     metadata_transform = function(meta) {
       meta <- meta[!grepl("Con1", meta$timegroup), , drop = FALSE]
       meta$SampleID <- gsub("-", "_", meta$SampleID)
-      meta$SampleID <- gsub("GDM20240404_", "", meta$SampleID)
+      meta$SampleID <- sub("^[^_]+_", "", meta$SampleID)
       meta
     },
     sample_transform = function(x) gsub("_data.csv$", "", x),

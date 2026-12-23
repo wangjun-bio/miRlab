@@ -106,7 +106,7 @@ if ("biological_state" %in% colnames(mouse_manifest)) {
 }
 mouse_manifest <- mouse_manifest[order(mouse_manifest$cohort,
                                        mouse_manifest$tissue,
-                                       mouse_manifest$sample_number), , drop = FALSE]
+                                       mouse_manifest$count_column), , drop = FALSE]
 if (!all(mouse_manifest$count_column %in% colnames(mouse_counts))) {
   stop("Mouse manifest sample missing from mouse matrix")
 }
@@ -170,22 +170,22 @@ read_rat_counts <- function() {
 read_rat_manifest <- function() {
   x <- read.csv(file.path(INPUT, "grouping_sheet1.csv"),
                 check.names = FALSE, stringsAsFactors = FALSE)
-  x <- x[, 1:5]
-  colnames(x) <- c("count_column", "animal_id", "animal_group", "group", "batch")
+  required <- c("count_column", "group", "batch", "tissue", "condition")
+  if (!all(required %in% colnames(x))) stop("grouping_sheet1.csv is missing required columns")
+  x <- x[, required, drop = FALSE]
   x[] <- lapply(x, as.character)
   x$batch <- factor(x$batch, levels = c("Batch1", "Batch2"))
-  x$tissue <- factor(sub("^.*_", "", x$group), levels = c("PA", "RV"))
-  x$condition <- factor(sub("_.*$", "", x$group), levels = c("NC", "HYP1", "HYP14", "HYP21"))
-  x$display_id <- ifelse(x$batch == "Batch1",
-                         sub("_data\\.csv$", "", x$count_column), x$animal_id)
+  x$tissue <- factor(x$tissue, levels = c("PA", "RV"))
+  x$condition <- factor(x$condition, levels = c("NC", "HYP1", "HYP14", "HYP21"))
+  x$display_id <- x$count_column
   if (anyNA(x$tissue) || anyNA(x$condition)) stop("Unrecognised rat group label")
   if (anyDuplicated(x$count_column)) stop("Duplicated rat count_column")
-  x[order(x$batch, x$tissue, x$condition, x$animal_id), , drop = FALSE]
+  x[order(x$batch, x$tissue, x$condition, x$count_column), , drop = FALSE]
 }
 
 rat_de <- function(m, meta, batch, tissue) {
   md <- meta[meta$batch == batch & meta$tissue == tissue, , drop = FALSE]
-  md <- md[order(md$condition, md$animal_id), , drop = FALSE]
+  md <- md[order(md$condition, md$count_column), , drop = FALSE]
   cm <- m[, md$count_column, drop = FALSE]
   keep <- rowSums(cm >= 10) >= 3
   cm <- cm[keep, , drop = FALSE]
@@ -219,7 +219,7 @@ projection_pca <- function(expression, meta, features, tissue) {
     data.frame(count_column = rownames(fit$x), PC1 = fit$x[, 1], PC2 = fit$x[, 2]),
     data.frame(count_column = rownames(projected), PC1 = projected[, 1], PC2 = projected[, 2])
   )
-  d <- merge(scores, meta[, c("count_column", "animal_id", "display_id", "condition", "batch", "tissue")],
+  d <- merge(scores, meta[, c("count_column", "display_id", "condition", "batch", "tissue")],
              by = "count_column", sort = FALSE)
   d$condition <- factor(as.character(d$condition), levels = c("NC", "HYP1", "HYP14", "HYP21"))
   d$batch <- factor(as.character(d$batch), levels = c("Batch1", "Batch2"),

@@ -1,0 +1,7 @@
+time	1728629806.79(10/11/2024)
+creation	/home/qiushuyong/tRAX-master/maketrnadb.py --databasename=hg38tRAX --genomefile=/home/qiushuyong/Reference/hg38/UCSC/hg38.fa --trnascanfile=hg38-tRNAs-detailed.out --namemap=hg38-tRNAs_name_map.txt
+genomefile	/home/qiushuyong/Reference/hg38/UCSC/hg38.fa
+trnascanfile	hg38-tRNAs-detailed.out
+orgmode	euk
+forcecca	False
+git version	Cannot find git version

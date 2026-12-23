@@ -63,3 +63,37 @@ results/FigB_PCA_preview_3panels.png
 ```
 
 The three individual PDFs are vector figures with exact panel size 2.7412 × 3.0038 cm.
+
+
+
+
+## Rat sample naming and Plan A matrix scope
+
+The rat grouping file `input/grouping_sheet1.csv` uses anonymized, unique sample IDs in `count_column`:
+
+```text
+Batch1_<condition>_<tissue>_<number>
+Batch2_<condition>_<tissue>_<number>
+```
+
+The old `animal_id` and `animal_group` columns were removed. The two FigB rat input matrices contain only the FigB-used samples, with columns equal to the grouping-sheet `count_column` IDs:
+
+```text
+input/Rat tissue_mergedtDRtype_counts.csv:     628 rows × 28 sample columns
+input/2611newdata_merged_tdr_type_counts.csv: 659 rows × 30 sample columns
+```
+
+The full original feature universe (628/659 rows) is retained with zero-filled absent feature rows, so shared-feature filtering and the PCA results remain identical to the full server matrices. `make_FigB_PCA_panels.R` reads the manifest by column name and does not use `animal_id` or `animal_group`.
+
+## Mouse sample anonymization
+
+The mouse FigB input manifest `input/q3_sample_manifest.csv` uses anonymized sample IDs only:
+
+```text
+Mouse_Discovery_Lung_1 ... Mouse_Discovery_Lung_4
+Mouse_Discovery_RV_1 ... Mouse_Discovery_RV_4
+Mouse_Validation_Lung_1 ... Mouse_Validation_Lung_4
+Mouse_Validation_RV_1 ... Mouse_Validation_RV_4
+```
+
+The original `sample_number` column and all original animal/sample identifiers were removed. `input/mouse_tdr_type_counts.csv` was filtered to these 16 anonymized sample columns while retaining all 824 original feature rows. `make_FigB_PCA_panels.R` sorts the mouse manifest by `count_column` instead of `sample_number`.

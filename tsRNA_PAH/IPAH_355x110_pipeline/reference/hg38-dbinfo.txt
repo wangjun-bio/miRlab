@@ -1,0 +1,9 @@
+time	1659773464.52 (8/6/2022)
+creation	../../bin/maketdrdb.py --databasename hg38 --genomefile hg38-genome.fa --trnascanfile hg38-filtered-tRNAs.out --namemap hg38-tRNAs_name_map.txt --orgmode euk
+genomefile	hg38-genome.fa
+trnascanfile	hg38-filtered-tRNAs.out
+orgmode	euk
+forcecca	False
+trna_margin	20
+loci_margin	50
+git_version	Cannot find git version

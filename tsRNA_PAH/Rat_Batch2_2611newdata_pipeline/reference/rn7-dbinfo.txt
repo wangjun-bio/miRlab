@@ -1,0 +1,9 @@
+time	1659771673.53 (8/6/2022)
+creation	../../bin/maketdrdb.py --databasename rn7 --genomefile rn7-genome.fa --trnascanfile rn7-filtered-tRNAs.out --namemap rn7-tRNAs_name_map.txt --orgmode euk
+genomefile	rn7-genome.fa
+trnascanfile	rn7-filtered-tRNAs.out
+orgmode	euk
+forcecca	False
+trna_margin	20
+loci_margin	50
+git_version	Cannot find git version

@@ -1,0 +1,7 @@
+time	1716559277.38(5/24/2024)
+creation	maketrnadb.py --databasename=rn7tRNA --genomefile=rn7.fa --trnascanfile=rn7-tRNAs-detailed.out --namemap=rn7-tRNAs_name_map.txt
+genomefile	rn7.fa
+trnascanfile	rn7-tRNAs-detailed.out
+orgmode	euk
+forcecca	False
+git version	Cannot find git version

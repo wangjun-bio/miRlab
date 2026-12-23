@@ -1,0 +1,119 @@
+﻿position,function,description
+-10,upstream,Not tRNA
+-9,upstream,Not tRNA
+-8,upstream,Not tRNA
+-7,upstream,Not tRNA
+-6,upstream,Not tRNA
+-5,upstream,Not tRNA
+-4,upstream,Not tRNA
+-3,upstream,Not tRNA
+-2,upstream,Not tRNA
+-1,upstream,Not present in each
+1,A-stem,Always
+2,A-stem,Always
+3,A-stem,Always
+4,A-stem,Always
+5,A-stem,Always
+6,A-stem,Always
+7,A-stem,Always
+8,NA,Invariant
+9,NA,Always
+10,D-stem,Always
+11,D-stem,Invariant
+12,D-stem,Always
+13,D-stem,Always
+14,D-loop,Invariant
+15,D-loop,Invariant
+16,D-loop,Always
+17,D-loop,Not present in each
+17a,D-loop,Not present in each
+18,D-loop,Invariant
+19,D-loop,Invariant
+20,D-loop,Always
+20a,D-loop,Not present in each
+20b,D-loop,Not present in each
+21,D-loop,Invariant
+22,D-stem,Always
+23,D-stem,Always
+24,D-stem,Invariant
+25,D-stem,Always
+26,NA,Always
+27,C-stem,Always
+28,C-stem,Always
+29,C-stem,Always
+30,C-stem,Always
+31,C-stem,Always
+32,C-loop,Invariant
+33,C-loop,Invariant
+34,C-loop,Always
+35,C-loop,Always
+36,C-loop,Always
+37,C-loop,Invariant
+38,C-loop,Always
+39,C-stem,Always
+40,C-stem,Always
+41,C-stem,Always
+42,C-stem,Always
+43,C-stem,Always
+44,NA,Always
+45,V-loop,Always
+e11,V-loop,Not present in each
+e12,V-loop,Not present in each
+e13,V-loop,Not present in each
+e14,V-loop,Not present in each
+e15,V-loop,Not present in each
+e16,V-loop,Not present in each
+e17,V-loop,Not present in each
+e1,V-loop,Not present in each
+e2,V-loop,Not present in each
+e3,V-loop,Not present in each
+e4,V-loop,Not present in each
+e5,V-loop,Not present in each
+e21,V-loop,Not present in each
+e22,V-loop,Not present in each
+e23,V-loop,Not present in each
+e24,V-loop,Not present in each
+e25,V-loop,Not present in each
+e26,V-loop,Not present in each
+e27,V-loop,Not present in each
+46,V-loop,Always
+47,V-loop,Always
+48,V-loop,Invariant
+49,T-stem,Always
+50,T-stem,Always
+51,T-stem,Always
+52,T-stem,Always
+53,T-stem,Invariant
+54,T-loop,Invariant
+55,T-loop,Invariant
+56,T-loop,Invariant
+57,T-loop,Invariant
+58,T-loop,Invariant
+59,T-loop,Always
+60,T-loop,Invariant
+61,T-stem,Invariant
+62,T-stem,Always
+63,T-stem,Always
+64,T-stem,Always
+65,T-stem,Always
+66,A-stem,Always
+67,A-stem,Always
+68,A-stem,Always
+69,A-stem,Always
+70,A-stem,Always
+71,A-stem,Always
+72,A-stem,Always
+73,NA,Always
+74,CCA,Invariant
+75,CCA,Invariant
+76,CCA,Invariant
++1,downstream,Not tRNA
++2,downstream,Not tRNA
++3,downstream,Not tRNA
++4,downstream,Not tRNA
++5,downstream,Not tRNA
++6,downstream,Not tRNA
++7,downstream,Not tRNA
++8,downstream,Not tRNA
++9,downstream,Not tRNA
++10,downstream,Not tRNA
