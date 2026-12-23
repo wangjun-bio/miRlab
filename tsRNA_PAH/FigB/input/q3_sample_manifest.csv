@@ -1,0 +1,17 @@
+count_column,tissue,cohort,biological_state
+Mouse_Discovery_Lung_1,Lung,Discovery,NOR
+Mouse_Discovery_Lung_3,Lung,Discovery,NOR
+Mouse_Discovery_Lung_4,Lung,Discovery,NOR
+Mouse_Discovery_Lung_2,Lung,Discovery,NOR
+Mouse_Discovery_RV_1,RV,Discovery,NOR
+Mouse_Discovery_RV_3,RV,Discovery,NOR
+Mouse_Discovery_RV_2,RV,Discovery,NOR
+Mouse_Discovery_RV_4,RV,Discovery,NOR
+Mouse_Validation_Lung_3,Lung,Validation,NOR
+Mouse_Validation_Lung_1,Lung,Validation,NOR
+Mouse_Validation_Lung_2,Lung,Validation,NOR
+Mouse_Validation_Lung_4,Lung,Validation,NOR
+Mouse_Validation_RV_1,RV,Validation,NOR
+Mouse_Validation_RV_2,RV,Validation,NOR
+Mouse_Validation_RV_4,RV,Validation,NOR
+Mouse_Validation_RV_3,RV,Validation,NOR
